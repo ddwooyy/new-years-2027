@@ -1,18 +1,602 @@
-<!doctype html>
-<html lang="id" class="bg-[#070709] text-[#F5F1EA] antialiased">
+<!DOCTYPE html>
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ODYSSEY 2027 — From Twilight to Dawn</title>
+
+    <!-- Google Fonts: Syne (Display), Cormorant Garamond (Editorial Serif), Inter (UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Pure Stylesheet -->
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body class="bg-[#070709] text-[#F5F1EA] selection:bg-[#E7C687] selection:text-[#070709]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+  <body>
+    <!-- =========================================================
+         CINEMATIC PRELOADER CURTAIN
+         ========================================================= -->
+    <div id="preloader" class="preloader" aria-hidden="false">
+      <p class="preloader-eyebrow">PREPARING PASSAGE TO 2027</p>
+      <h1 class="preloader-title font-display">ODYSSEY 2027</h1>
+      <div class="preloader-bar-track">
+        <div id="preloader-bar" class="preloader-bar-fill"></div>
+      </div>
+      <span id="preloader-pct" class="preloader-pct tabular-nums">00%</span>
+    </div>
+
+    <!-- =========================================================
+         FIXED BACKGROUND LAYERS: CANVAS STAGE + 3D PARTICLES + GRAIN
+         ========================================================= -->
+    <canvas id="cinema-canvas" class="cinema-canvas" aria-label="Odyssey 2027 Cinematic Canvas"></canvas>
+    <div id="particles-3d" class="particles-3d" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         ADAPTIVE LUXURY HUD (TOP BAR + CHAPTER RAIL + PROGRESS BAR)
+         ========================================================= -->
+    <header id="cinema-hud" class="cinema-hud">
+      <div class="hud-left">
+        <button type="button" id="brand-home-btn" class="brand-btn">
+          <span class="brand-badge">27</span>
+          <span class="brand-text">
+            <span class="brand-title font-display">ODYSSEY 2027</span>
+            <span id="hud-chapter-label" class="brand-sub">01 / 06 · Twilight Horizon</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="hud-right">
+        <button type="button" id="hud-capsule-btn" class="hud-pill hud-capsule-btn">
+          <svg class="icon-xs gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
+          </svg>
+          <span>Time Capsule</span>
+        </button>
+
+        <div class="hud-pill hud-countdown-pill tabular-nums">
+          <span class="live-dot"></span>
+          <span id="hud-countdown-text">00D : 00H : 00M : 00S</span>
+        </div>
+
+        <button
+          type="button"
+          id="hud-audio-btn"
+          data-music-control="true"
+          class="hud-icon-btn"
+          aria-label="Toggle audio sinematik"
+          title="Nyalakan / Matikan Audio"
+        >
+          <svg id="hud-icon-sound-on" class="icon-sm gold hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="hud-icon-sound-off" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Right-Edge Chapter Jump Rail (Populated by script.js) -->
+    <nav id="chapter-rail" class="chapter-rail" aria-label="Chapter progress"></nav>
+
+    <!-- Bottom Thin Scroll Progress Bar -->
+    <div class="scroll-progress-track">
+      <div id="scroll-progress-bar" class="scroll-progress-fill"></div>
+    </div>
+
+    <!-- =========================================================
+         MAIN SCROLLYTELLING EXPERIENCE
+         ========================================================= -->
+    <main class="main-content">
+      <!-- ACT I: Chapters 1 - 4 -->
+      <div id="act-1" class="act-container">
+        <!-- Chapter 01: Twilight Horizon -->
+        <section id="chapter-horizon" class="story-beat align-center" data-scene-idx="0">
+          <div class="story-beat-inner">
+            <p class="beat-eyebrow cinema-text-shadow">A NEW YEAR ODYSSEY</p>
+            <h2 class="beat-headline font-display cinema-text-shadow">
+              <span>FROM 2026</span>
+              <span>TO 2027</span>
+            </h2>
+            <p class="beat-subtitle cinema-text-shadow">
+              Scroll perlahan untuk menembus batas waktu menuju babak baru.
+            </p>
+            <div class="beat-meta">
+              <span class="meta-line"></span>
+              <span>DEC 31 · 23:15 · LAST LIGHT OF 2026</span>
+            </div>
+
+            <div class="hero-actions">
+              <button
+                type="button"
+                id="hero-music-btn"
+                data-music-control="true"
+                class="hero-music-btn"
+              >
+                <svg class="icon-xs gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+                <span id="hero-music-label">Putar Musik · Dancing Queen</span>
+              </button>
+
+              <div class="scroll-cue">
+                <span class="scroll-cue-label">SCROLL TO BEGIN</span>
+                <div class="scroll-cue-pill animate-scroll-cue">
+                  <svg class="icon-xs gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 02: City of Lights -->
+        <section id="chapter-skyline" class="story-beat align-bottom-left" data-scene-idx="1">
+          <div class="story-beat-inner">
+            <p class="beat-eyebrow cinema-text-shadow">CHAPTER 02 · MOMENTUM</p>
+            <h2 class="beat-headline font-display cinema-text-shadow">
+              <span>EVERY MILE</span>
+              <span>LED TO THIS</span>
+            </h2>
+            <p class="beat-subtitle cinema-text-shadow">
+              Setiap langkah, tantangan, dan tawa tahun lalu menjadi cahaya penuntun malam ini.
+            </p>
+            <div class="beat-meta">
+              <span class="meta-line"></span>
+              <span>DEC 31 · 23:42 · ALT 1,900 METERS</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 03: Sky of Wishes -->
+        <section id="chapter-lanterns" class="story-beat align-top-right" data-scene-idx="2">
+          <div class="story-beat-inner">
+            <p class="beat-eyebrow cinema-text-shadow">CHAPTER 03 · ASPIRATION</p>
+            <h2 class="beat-headline font-display cinema-text-shadow">
+              <span>CARRY YOUR</span>
+              <span>BRIGHTEST WISHES</span>
+            </h2>
+            <p class="beat-subtitle cinema-text-shadow">
+              Lepaskan yang berat, simpan yang bermakna, dan biarkan harapan mengangkasa.
+            </p>
+            <div class="beat-meta">
+              <span class="meta-line"></span>
+              <span>DEC 31 · 23:54 · ASCENDING LANTERNS</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 04: Midnight Portal -->
+        <section id="chapter-clockwork" class="story-beat align-center-right" data-scene-idx="3">
+          <div class="story-beat-inner">
+            <p class="beat-eyebrow cinema-text-shadow">CHAPTER 04 · THE THRESHOLD</p>
+            <h2 class="beat-headline font-display cinema-text-shadow">
+              <span>TEN SECONDS</span>
+              <span>TO ETERNITY</span>
+            </h2>
+            <p class="beat-subtitle cinema-text-shadow">
+              Di titik temu dua tahun, satu tarikan napas mengubah segalanya.
+            </p>
+            <div class="beat-meta">
+              <span class="meta-line"></span>
+              <span>DEC 31 · 23:59:50 · CELESTIAL CHRONOMETER</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- =========================================================
+           EDITORIAL INTERLUDE: COUNTDOWN, 4 PILLARS & 2027 TIME CAPSULE
+           ========================================================= -->
+      <section id="editorial-interlude" class="editorial-interlude">
+        <div class="editorial-topbar">
+          <div class="editorial-container editorial-topbar-inner">
+            <span>INTERLUDE · REFLECTION &amp; PROMISE</span>
+            <span id="year-progress-label">2026 PROGRESS — 0.00% COMPLETE</span>
+          </div>
+        </div>
+
+        <div class="editorial-container editorial-body">
+          <!-- 1. Live Countdown -->
+          <div class="countdown-section">
+            <div class="countdown-intro">
+              <p class="editorial-eyebrow">LIVE CHRONOMETER</p>
+              <h2 class="editorial-title font-display">
+                COUNTING DOWN
+                <span class="font-serif-editorial editorial-title-italic">
+                  to the first light of 2027
+                </span>
+              </h2>
+            </div>
+
+            <div class="countdown-board">
+              <div id="countdown-grid" class="countdown-grid">
+                <div class="countdown-card">
+                  <span id="cd-days" class="countdown-num font-display tabular-nums">00</span>
+                  <span class="countdown-unit">Hari</span>
+                </div>
+                <div class="countdown-card">
+                  <span id="cd-hours" class="countdown-num font-display tabular-nums">00</span>
+                  <span class="countdown-unit">Jam</span>
+                </div>
+                <div class="countdown-card">
+                  <span id="cd-minutes" class="countdown-num font-display tabular-nums">00</span>
+                  <span class="countdown-unit">Menit</span>
+                </div>
+                <div class="countdown-card">
+                  <span id="cd-seconds" class="countdown-num font-display tabular-nums">00</span>
+                  <span class="countdown-unit">Detik</span>
+                </div>
+              </div>
+
+              <div id="countdown-celebrate" class="countdown-celebrate hidden">
+                <p class="font-display">HAPPY NEW YEAR 2027</p>
+              </div>
+
+              <div class="year-bar-track">
+                <div id="year-bar-fill" class="year-bar-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Four Pillars of 2027 -->
+          <div class="pillars-section">
+            <div class="pillars-header">
+              <div>
+                <p class="editorial-eyebrow">FOUR CHAPTERS OF 2027</p>
+                <h3 class="editorial-subtitle font-display">PILIH KOMPAS TAHUN BARUMU</h3>
+              </div>
+              <p class="editorial-desc">
+                Klik salah satu pilar di bawah ini untuk menjadikannya segel kapsul harapan 2027 Anda.
+              </p>
+            </div>
+            <div id="pillars-grid" class="pillars-grid"></div>
+          </div>
+
+          <!-- 3. Interactive 2027 Time Capsule -->
+          <div id="time-capsule" class="capsule-section">
+            <div class="capsule-layout">
+              <div class="capsule-composer">
+                <p class="editorial-eyebrow">2027 TIME CAPSULE</p>
+                <h3 class="editorial-subtitle font-display">SEGEL HARAPAN 2027</h3>
+                <p class="editorial-desc">
+                  Tuliskan satu resolusi, doa, atau niat terbaikmu untuk 2027. Kamu juga bisa
+                  mengunduhnya sebagai kartu kenangan (<em>Keepsake Card</em>).
+                </p>
+
+                <form id="capsule-form" class="capsule-form">
+                  <div class="form-group">
+                    <label for="capsule-author" class="form-label">Nama (Opsional)</label>
+                    <input
+                      id="capsule-author"
+                      type="text"
+                      maxlength="40"
+                      placeholder="Misal: Budi Santoso"
+                      class="form-input"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <span class="form-label">Segel Pilar 2027</span>
+                    <div id="pillar-selector" class="pillar-selector"></div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="capsule-wish" class="form-label">Harapan / Resolusi 2027</label>
+                    <textarea
+                      id="capsule-wish"
+                      rows="3"
+                      maxlength="220"
+                      required
+                      placeholder="Di tahun 2027, saya ingin..."
+                      class="form-input form-textarea"
+                    ></textarea>
+                  </div>
+
+                  <button type="submit" class="btn-dark-primary">
+                    <svg class="icon-xs gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
+                    </svg>
+                    <span>Segel ke Dinding 2027</span>
+                  </button>
+                </form>
+              </div>
+
+              <div class="capsule-wall-wrap">
+                <div class="capsule-wall-header">
+                  <span id="capsule-count-label" class="wall-count">KEEPSAKE WALL (0)</span>
+                  <span class="wall-note">Tersimpan otomatis di browser Anda</span>
+                </div>
+                <div id="capsule-wall" class="capsule-wall"></div>
+              </div>
+            </div>
+
+            <div class="interlude-continue">
+              <p class="interlude-continue-eyebrow">ACT II · MIDNIGHT IGNITION</p>
+              <button type="button" id="continue-finale-btn" class="continue-finale-btn font-display">
+                <span>Lanjut ke Kembang Api &amp; Fajar 2027</span>
+                <span class="continue-circle">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT II: Chapters 5 - 6 (Fireworks & First Sunrise 2027) -->
+      <div id="act-2" class="act-container act-2-interactive">
+        <!-- Chapter 05: Midnight Ignition -->
+        <section id="chapter-fireworks" class="story-beat align-bottom-left" data-scene-idx="4">
+          <div class="story-beat-inner">
+            <p class="beat-eyebrow cinema-text-shadow">CHAPTER 05 · IGNITION</p>
+            <h2 class="beat-headline font-display cinema-text-shadow">
+              <span>IGNITE</span>
+              <span>THE NEW ERA</span>
+            </h2>
+            <p class="beat-subtitle cinema-text-shadow">
+              Langit pecah oleh kilau emas—saatnya merayakan lembaran baru 2027.
+            </p>
+            <div class="beat-meta">
+              <span class="meta-line"></span>
+              <span>JAN 01 · 00:00:00 · CELEBRATION</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 06: First Sunrise 2027 -->
+        <section id="chapter-dawn" class="story-beat align-center" data-scene-idx="5">
+          <div class="story-beat-inner">
+            <p class="beat-eyebrow cinema-text-shadow">THE HORIZON IS YOURS</p>
+            <h2 class="beat-headline font-display cinema-text-shadow">
+              <span>WELCOME</span>
+              <span>2027</span>
+            </h2>
+            <p class="beat-subtitle cinema-text-shadow">
+              Fajar pertama telah tiba. Klik tombol di bawah untuk bermain kembang api di langit malam 2027.
+            </p>
+            <div class="beat-meta">
+              <span class="meta-line"></span>
+              <span>JAN 01 · 06:04 · FIRST SUNRISE</span>
+            </div>
+
+            <div class="finale-actions">
+              <button type="button" id="open-fireworks-btn" class="btn-gold-primary">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
+                </svg>
+                <span>Nyalakan Kembang Api</span>
+              </button>
+
+              <button type="button" id="finale-capsule-btn" class="btn-glass-secondary">
+                <span>Tulis Harapan 2027</span>
+              </button>
+
+              <button type="button" id="finale-replay-btn" class="btn-glass-subtle">
+                <span>Ulangi Perjalanan</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="cinema-footer">
+          <div class="editorial-container cinema-footer-inner">
+            <span>ODYSSEY 2027 · SCROLLYTELLING EXPERIENCE</span>
+            <span>PURE HTML · CSS · JAVASCRIPT · THREE.JS · GSAP · LENIS</span>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         FULLSCREEN INTERACTIVE NIGHT-SKY FIREWORKS PLAYGROUND
+         ========================================================= -->
+    <div
+      id="fireworks-modal"
+      class="fireworks-modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Langit Malam Kembang Api 2027"
+    >
+      <canvas id="fireworks-canvas" class="fireworks-canvas"></canvas>
+
+      <div class="fw-topbar">
+        <div class="fw-brand">
+          <div class="fw-badge">
+            <svg class="icon-sm gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
+            </svg>
+          </div>
+          <div>
+            <p class="fw-title font-display">MIDNIGHT SKY · 2027</p>
+            <p id="fw-launch-count" class="fw-counter tabular-nums">0 Kembang Api Diluncurkan</p>
+          </div>
+        </div>
+
+        <div class="fw-top-actions">
+          <button type="button" id="fw-snapshot-btn" class="fw-top-btn" title="Simpan Foto Langit Malam (PNG)">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span class="hide-sm">Foto Langit</span>
+          </button>
+
+          <button type="button" id="fw-audio-btn" data-music-control="true" class="fw-icon-btn" aria-label="Toggle suara kembang api">
+            <svg id="fw-icon-sound-on" class="icon-sm gold hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="fw-icon-sound-off" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <button type="button" id="fw-close-btn" class="fw-close-btn">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>Tutup</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="fw-hint" class="fw-hint">
+        <div class="fw-hint-pill">
+          Klik atau tahan &amp; geser di langit malam untuk meluncurkan kembang api ✨
+        </div>
+      </div>
+
+      <div class="fw-dock-wrap">
+        <div class="fw-dock">
+          <div id="fw-style-buttons" class="fw-style-group"></div>
+          <span class="fw-divider"></span>
+          <div id="fw-palette-buttons" class="fw-palette-group" aria-label="Palet warna kembang api"></div>
+          <span class="fw-divider"></span>
+          <div class="fw-action-group">
+            <button type="button" id="fw-auto-btn" class="fw-auto-btn active">
+              <span id="fw-auto-label">Auto: ON</span>
+            </button>
+            <button type="button" id="fw-finale-btn" class="fw-finale-btn">
+              <span>Grand Finale</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         FLOATING BOTTOM-LEFT MUSIC PLAYER (ABBA — DANCING QUEEN)
+         ========================================================= -->
+    <div id="yt-player-mount" class="yt-hidden-mount" aria-hidden="true"></div>
+    <input id="local-audio-input" type="file" accept="audio/*" class="hidden" />
+
+    <div id="music-widget" data-music-control="true" class="music-widget">
+      <!-- Standard Mode -->
+      <div id="music-standard-ui" class="music-standard-ui">
+        <button
+          type="button"
+          id="music-play-btn"
+          class="music-play-btn"
+          title="Putar / Jeda Musik"
+          aria-label="Putar atau jeda Dancing Queen"
+        >
+          <span id="music-ping" class="music-ping"></span>
+          <svg id="music-icon-play" class="icon-xs play-offset" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <svg id="music-icon-pause" class="icon-xs hidden" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+
+        <div class="music-info">
+          <div class="music-title-row">
+            <span id="music-track-title" class="music-track-title">Dancing Queen</span>
+            <span id="music-eq" class="music-eq hidden" aria-hidden="true">
+              <span class="eq-bar eq-1"></span>
+              <span class="eq-bar eq-2"></span>
+              <span class="eq-bar eq-3"></span>
+            </span>
+          </div>
+          <span id="music-status-text" class="music-status-text">Memulai Musik...</span>
+        </div>
+
+        <div class="music-controls">
+          <button
+            type="button"
+            id="music-mute-btn"
+            class="music-small-btn"
+            title="Bisukan / Nyalakan Suara"
+            aria-label="Mute atau unmute musik"
+          >
+            <svg id="music-vol-on" class="icon-xs gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg id="music-vol-off" class="icon-xs hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <div class="music-volume-wrap">
+            <input
+              id="music-volume-slider"
+              type="range"
+              min="0"
+              max="100"
+              value="65"
+              aria-label="Volume musik"
+              class="music-volume-slider"
+            />
+          </div>
+
+          <a
+            href="https://youtu.be/xFrGuyw1V8s"
+            target="_blank"
+            rel="noreferrer"
+            title="Buka Dancing Queen di YouTube"
+            class="music-small-btn hide-sm"
+          >
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Fallback UI if YouTube restricts embed in user's region -->
+      <div id="music-fallback-ui" class="music-fallback-ui hidden">
+        <div class="music-info">
+          <span class="music-track-title">Dancing Queen (Embed Dibatasi YT)</span>
+          <span class="music-status-text">Pilih MP3 lokal atau buka YouTube</span>
+        </div>
+        <button type="button" id="music-upload-btn" class="music-fallback-mp3">MP3</button>
+        <a
+          href="https://youtu.be/xFrGuyw1V8s"
+          target="_blank"
+          rel="noreferrer"
+          class="music-fallback-yt"
+        >
+          YT
+        </a>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         CDN LIBRARIES (NO NPM / NO BUILD NEEDED)
+         ========================================================= -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js"></script>
+
+    <!-- Pure Vanilla JavaScript Application -->
+    <script src="./script.js"></script>
   </body>
 </html>

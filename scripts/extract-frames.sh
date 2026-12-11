@@ -2,9 +2,9 @@
 # Helper script: Extract an MP4/MOV video into WebP frames for 1:1 Apple-style scroll scrubbing.
 #
 # Usage:
-#   ./scripts/extract-frames.sh path/to/your-video.mp4 180
+#   ./scripts/extract-frames.sh path/to/your-video.mp4 24
 #
-# Then set `mode: 'frames'` and `frameCount` in `src/config/experience.js`.
+# Then set `mode: 'frames'` and `frameCount` in `script.js` (ENGINE_CONFIG).
 
 set -euo pipefail
 
@@ -15,7 +15,7 @@ fi
 
 INPUT_VIDEO="$1"
 FPS="${2:-24}"
-OUT_DIR="public/frames"
+OUT_DIR="frames"
 
 if ! command -v ffmpeg >/dev/null 2>&1; then
   echo "Error: ffmpeg belum terpasang. Pasang via Homebrew: brew install ffmpeg"
@@ -33,4 +33,4 @@ ffmpeg -i "$INPUT_VIDEO" \
 
 COUNT=$(ls -1 "$OUT_DIR"/frame_*.webp | wc -l | tr -d ' ')
 echo "Selesai! $COUNT frame tersimpan di $OUT_DIR/"
-echo "Langkah berikutnya: ubah ENGINE_CONFIG.mode = 'frames' dan frameCount = $COUNT di src/config/experience.js"
+echo "Langkah berikutnya: ubah ENGINE_CONFIG.mode = 'frames' dan frameCount = $COUNT di script.js"
