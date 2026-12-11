@@ -26,94 +26,94 @@
       id: 'horizon',
       chapter: '01',
       label: 'Twilight Horizon',
-      src: './scenes/scene-01-horizon.jpg',
+      src: './scenes/scene-01-horizon.jpg?v=4k',
       camera: {
-        scaleStart: 1.02,
-        scaleEnd: 1.24,
+        scaleStart: 1.0,
+        scaleEnd: 1.14,
         panXStart: 0,
         panXEnd: 0,
-        panYStart: 0.015,
-        panYEnd: -0.02,
+        panYStart: 0.01,
+        panYEnd: -0.014,
         rotateStart: 0,
-        rotateEnd: 0.4,
+        rotateEnd: 0.25,
       },
     },
     {
       id: 'skyline',
       chapter: '02',
       label: 'City of Lights',
-      src: './scenes/scene-02-skyline.jpg',
+      src: './scenes/scene-02-skyline.jpg?v=4k',
       camera: {
-        scaleStart: 1.04,
-        scaleEnd: 1.32,
-        panXStart: -0.015,
-        panXEnd: 0.015,
-        panYStart: 0.01,
-        panYEnd: -0.025,
-        rotateStart: -0.4,
-        rotateEnd: 0.5,
+        scaleStart: 1.01,
+        scaleEnd: 1.16,
+        panXStart: -0.01,
+        panXEnd: 0.01,
+        panYStart: 0.008,
+        panYEnd: -0.016,
+        rotateStart: -0.25,
+        rotateEnd: 0.3,
       },
     },
     {
       id: 'lanterns',
       chapter: '03',
       label: 'Sky of Wishes',
-      src: './scenes/scene-03-lanterns.jpg',
+      src: './scenes/scene-03-lanterns.jpg?v=4k',
       camera: {
-        scaleStart: 1.05,
-        scaleEnd: 1.26,
-        panXStart: 0.015,
-        panXEnd: -0.015,
-        panYStart: 0.03,
-        panYEnd: -0.035,
-        rotateStart: 0.3,
-        rotateEnd: -0.35,
+        scaleStart: 1.01,
+        scaleEnd: 1.15,
+        panXStart: 0.01,
+        panXEnd: -0.01,
+        panYStart: 0.018,
+        panYEnd: -0.02,
+        rotateStart: 0.2,
+        rotateEnd: -0.22,
       },
     },
     {
       id: 'clockwork',
       chapter: '04',
       label: 'Midnight Portal',
-      src: './scenes/scene-04-clockwork.jpg',
+      src: './scenes/scene-04-clockwork.jpg?v=4k',
       camera: {
-        scaleStart: 1.02,
-        scaleEnd: 1.36,
+        scaleStart: 1.0,
+        scaleEnd: 1.18,
         panXStart: 0,
         panXEnd: 0,
         panYStart: 0,
         panYEnd: 0,
-        rotateStart: -0.8,
-        rotateEnd: 1.4,
+        rotateStart: -0.5,
+        rotateEnd: 0.85,
       },
     },
     {
       id: 'fireworks',
       chapter: '05',
       label: 'Midnight Ignition',
-      src: './scenes/scene-05-fireworks.jpg',
+      src: './scenes/scene-05-fireworks.jpg?v=4k',
       camera: {
-        scaleStart: 1.03,
-        scaleEnd: 1.25,
-        panXStart: -0.01,
-        panXEnd: 0.01,
-        panYStart: 0.02,
-        panYEnd: -0.02,
+        scaleStart: 1.0,
+        scaleEnd: 1.14,
+        panXStart: -0.008,
+        panXEnd: 0.008,
+        panYStart: 0.012,
+        panYEnd: -0.012,
         rotateStart: 0,
-        rotateEnd: -0.4,
+        rotateEnd: -0.25,
       },
     },
     {
       id: 'dawn',
       chapter: '06',
       label: 'First Light 2027',
-      src: './scenes/scene-06-dawn.jpg',
+      src: './scenes/scene-06-dawn.jpg?v=4k',
       camera: {
-        scaleStart: 1.02,
-        scaleEnd: 1.18,
+        scaleStart: 1.0,
+        scaleEnd: 1.12,
         panXStart: 0,
         panXEnd: 0,
-        panYStart: 0.02,
-        panYEnd: -0.015,
+        panYStart: 0.012,
+        panYEnd: -0.01,
         rotateStart: 0,
         rotateEnd: 0,
       },
@@ -128,7 +128,7 @@
       subtitle: 'Kejernihan Arah',
       description:
         'Memilih fokus yang benar-benar penting, menyingkirkan kebisingan, dan melangkah dengan ketenangan.',
-      image: './scenes/scene-01-horizon.jpg',
+      image: './scenes/scene-01-horizon.jpg?v=4k',
     },
     {
       id: 'courage',
@@ -137,7 +137,7 @@
       subtitle: 'Keberanian Memulai',
       description:
         'Melampaui batas lama, mengambil lompatan kreatif, dan menyambut peluang yang belum pernah disentuh.',
-      image: './scenes/scene-02-skyline.jpg',
+      image: './scenes/scene-02-skyline.jpg?v=4k',
     },
     {
       id: 'craft',
@@ -146,7 +146,7 @@
       subtitle: 'Karya Bermakna',
       description:
         'Menciptakan setiap detail dengan dedikasi, rasa ingin tahu, dan standar kualitas yang melampaui ekspektasi.',
-      image: './scenes/scene-04-clockwork.jpg',
+      image: './scenes/scene-04-clockwork.jpg?v=4k',
     },
     {
       id: 'wonder',
@@ -155,7 +155,7 @@
       subtitle: 'Syukur & Kebersamaan',
       description:
         'Merayakan momen kecil bersama orang-orang tersayang dan menjaga rasa kagum di setiap perjalanan baru.',
-      image: './scenes/scene-03-lanterns.jpg',
+      image: './scenes/scene-03-lanterns.jpg?v=4k',
     },
   ];
 
@@ -392,7 +392,7 @@
     let images = [];
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
       vw = window.innerWidth;
       vh = window.innerHeight;
       canvas.width = Math.floor(vw * dpr);
@@ -400,6 +400,8 @@
       canvas.style.width = `${vw}px`;
       canvas.style.height = `${vh}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
     }
 
     resize();
@@ -597,18 +599,18 @@
         }
       }
 
-      // Subtle cinema vignette
+      // Subtle crystal-clear cinema vignette (preserves 4K highlights & clarity)
       const vig = ctx.createRadialGradient(
         vw * 0.5,
         vh * 0.48,
-        Math.min(vw, vh) * 0.24,
+        Math.min(vw, vh) * 0.3,
         vw * 0.5,
         vh * 0.5,
-        Math.max(vw, vh) * 0.78
+        Math.max(vw, vh) * 0.82
       );
       vig.addColorStop(0, 'rgba(7, 7, 9, 0)');
-      vig.addColorStop(0.68, 'rgba(7, 7, 9, 0.22)');
-      vig.addColorStop(1, 'rgba(7, 7, 9, 0.68)');
+      vig.addColorStop(0.72, 'rgba(7, 7, 9, 0.12)');
+      vig.addColorStop(1, 'rgba(7, 7, 9, 0.46)');
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, vw, vh);
     }
