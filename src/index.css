@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #070709;
+    --bg-alabaster: #f5f1ea;
+    --ink-dark: #141210;
+    --ink-muted: #6e675d;
+    --gold-champagne: #e7c687;
+    --gold-amber: #d49a4a;
+  }
+
+  html {
+    background-color: var(--bg-obsidian);
+    color: #f5f1ea;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overscroll-behavior: none;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--bg-obsidian);
+  }
+}
+
+.font-display {
+  font-family: 'Syne', sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle cinema grain overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+  background-size: 3px 3px;
+  opacity: 0.32;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Subtle luxury text glow for readability over bright scenes */
+.cinema-text-shadow {
+  text-shadow:
+    0 2px 24px rgba(5, 5, 10, 0.65),
+    0 1px 4px rgba(5, 5, 10, 0.8);
+}
+
+/* Custom scrollbar hidden for sleek cinema feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(231, 198, 135, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(231, 198, 135, 0.5);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.animate-scroll-cue {
+  animation: floatSlow 2.4s ease-in-out infinite;
+}
